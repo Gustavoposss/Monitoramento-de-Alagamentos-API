@@ -1,0 +1,54 @@
+// This is your Prisma schema file, learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Bairro {
+  id        String   @id @default(uuid())
+  nome      String   @unique
+  latitude  Float
+  longitude Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sensores  Sensor[]
+  alertas   Alerta[]
+}
+
+model Sensor {
+  id          String   @id @default(uuid())
+  nome        String
+  tipo        String   // Ex: "pluviometro", "nivel_agua"
+  localizacao String
+  bairroId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  bairro      Bairro   @relation(fields: [bairroId], references: [id], onDelete: Cascade)
+  leituras    Leitura[]
+
+  @@unique([nome, bairroId])
+}
+
+model Leitura {
+  id        String   @id @default(uuid())
+  valor     Float
+  unidade   String   // Ex: "mm", "cm"
+  timestamp DateTime @default(now())
+  sensorId  String
+  sensor    Sensor   @relation(fields: [sensorId], references: [id], onDelete: Cascade)
+}
+
+model Alerta {
+  id        String   @id @default(uuid())
+  tipo      String   // Ex: "ALERTA_ALAGAMENTO", "CHUVA_FORTE"
+  mensagem  String
+  timestamp DateTime @default(now())
+  bairroId  String
+  bairro    Bairro   @relation(fields: [bairroId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,340 @@
+{
+  "info": {
+    "name": "API Alagamentos Fortaleza",
+    "description": "Coleção para testar a API de Monitoramento de Alagamentos de Fortaleza",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Bairros",
+      "item": [
+        {
+          "name": "Listar Bairros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bairros",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bairros"]
+            }
+          }
+        },
+        {
+          "name": "Criar Bairro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Praia do Futuro\",\n  \"latitude\": -3.7319,\n  \"longitude\": -38.5267\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bairros",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bairros"]
+            }
+          }
+        },
+        {
+          "name": "Buscar Bairro por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bairros/{{bairroId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bairros", "{{bairroId}}"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Bairro",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Praia do Futuro Atualizada\",\n  \"latitude\": -3.7320,\n  \"longitude\": -38.5268\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bairros/{{bairroId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bairros", "{{bairroId}}"]
+            }
+          }
+        },
+        {
+          "name": "Estatísticas do Bairro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bairros/{{bairroId}}/estatisticas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bairros", "{{bairroId}}", "estatisticas"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Bairro",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bairros/{{bairroId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bairros", "{{bairroId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sensores",
+      "item": [
+        {
+          "name": "Listar Sensores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sensores",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sensores"]
+            }
+          }
+        },
+        {
+          "name": "Criar Sensor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Sensor Pluviométrico 01\",\n  \"tipo\": \"pluviometro\",\n  \"localizacao\": \"Rua dos Pescadores, 123\",\n  \"bairroId\": \"{{bairroId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sensores",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sensores"]
+            }
+          }
+        },
+        {
+          "name": "Buscar Sensor por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sensores/{{sensorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sensores", "{{sensorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Sensores por Bairro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sensores/bairro/{{bairroId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sensores", "bairro", "{{bairroId}}"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Sensor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Sensor Pluviométrico 01 Atualizado\",\n  \"tipo\": \"nivel_agua\",\n  \"localizacao\": \"Rua dos Pescadores, 456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sensores/{{sensorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sensores", "{{sensorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Sensor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sensores/{{sensorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sensores", "{{sensorId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alertas",
+      "item": [
+        {
+          "name": "Listar Alertas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas"]
+            }
+          }
+        },
+        {
+          "name": "Criar Alerta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"CHUVA_FORTE\",\n  \"mensagem\": \"Chuva forte detectada com intensidade de 60mm/h\",\n  \"bairroId\": \"{{bairroId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas"]
+            }
+          }
+        },
+        {
+          "name": "Buscar Alerta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas/{{alertaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas", "{{alertaId}}"]
+            }
+          }
+        },
+        {
+          "name": "Alertas por Bairro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas/bairro/{{bairroId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas", "bairro", "{{bairroId}}"]
+            }
+          }
+        },
+        {
+          "name": "Alertas por Tipo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas/tipo/CHUVA_FORTE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas", "tipo", "CHUVA_FORTE"]
+            }
+          }
+        },
+        {
+          "name": "Alertas Recentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas/recentes/24",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas", "recentes", "24"]
+            }
+          }
+        },
+        {
+          "name": "Estatísticas dos Alertas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas/estatisticas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas", "estatisticas"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Alerta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas/{{alertaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas", "{{alertaId}}"]
+            }
+          }
+        },
+        {
+          "name": "Limpar Alertas Antigos",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alertas/limpar/30",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alertas", "limpar", "30"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
